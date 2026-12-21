@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><script>
+if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+ history.scrollRestoration='manual'
+ history.replaceState(history.state,'',location.pathname+location.search)
+ window.addEventListener('pageshow',()=>scrollTo({top:0,behavior:'instant'}),{once:true})
+}
+</script><title>Roomtone Studio — Podcast &amp; meeting space</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body>
+<main>
+<section id="studio"><div class="frame">
+<div class="stage"><picture><source media="(max-aspect-ratio:4/5)" srcset="photos/wide.jpg"><img class="scene" src="photos/lounge.jpg" alt="Teal armchairs and two podcast microphones"></picture><img class="scene active" src="photos/desk.jpg" alt="A desk with two microphones and chairs"></div>
+<header><a class="logo" href="#studio"><svg width="38" height="38" viewBox="0 0 38 38"><path d="M3 16v6M9 10v18M15 4v30M21 12v14M27 7v24M33 15v8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Roomtone</a>
+<nav><a href="#studio">Studio</a><a href="#pricing">Pricing</a><a href="#clips">Podcast clips</a><a href="#contact">Contact</a></nav><button class="book light">Book a session <i data-i="up"></i></button></header>
+<div class="hero">
+<div><div class="tag"><b></b> Podcast studio <span>/</span> Setup <output id="num">01</output></div>
+<h1>The <em id="title">Desk</em></h1>
+<div class="actions"><button class="orange" id="enter"><i data-i="down"></i> <span>Scroll to explore</span></button><button class="glass" id="gallery"><i data-i="photo"></i> View photos</button></div></div>
+<div class="switch"><button class="chosen" aria-pressed="true"><img src="photos/desk.jpg" alt="">Desk</button><button aria-pressed="false"><img src="photos/lounge.jpg" alt="">Lounge</button></div>
+</div><div class="track"></div></div>
+</section>
+<section id="pricing" class="block" tabindex="-1">
+<div class="tag"><b></b> Studio rates</div>
+<h2>Choose a <em>session</em></h2>
+<p>Both setups seat two and include two microphones and studio lighting.</p>
+<div id="options">
+<fieldset id="setups"><legend>Choose your setup</legend>
+<label><input type="radio" name="setup" value="1" checked><img src="photos/desk.jpg" alt=""><span>The Desk</span></label>
+<label><input type="radio" name="setup" value="0"><img src="photos/lounge.jpg" alt=""><span>The Lounge</span></label>
+</fieldset>
+<fieldset id="packages"><legend>Camera package · per session</legend></fieldset>
+<button id="reserve" class="orange">Choose date &amp; time <i data-i="up"></i></button>
+</div>
+</section>
+<section id="clips" class="block">
+<div class="tag"><b></b> Recorded here</div>
+<h2>AB Talks <em>on AI</em></h2>
+<div class="reel" role="region" aria-label="AB Talks on AI" aria-roledescription="carousel">
+<div id="slides">
+<button id="previousClip" class="side-arrow" aria-label="Previous clip">←</button>
+<button id="nextClip" class="side-arrow" aria-label="Next clip">→</button>
+</div>
+<div class="controls">
+<button id="toggle" class="glass" aria-label="Pause clips">Ⅱ</button>
+<button id="clipSound" class="sound glass">Unmute</button>
+<span id="counter"></span>
+<a id="youtube" href="https://www.youtube.com/watch?v=R_eRsCIGCik" target="_blank" rel="noopener">Full episode ↗</a>
+</div>
+</div>
+</section>
+<section id="episodes" aria-label="Full episodes on YouTube">
+<div class="tag"><b></b> Full episodes</div>
+<div class="watch" role="region" aria-roledescription="carousel" aria-label="Full podcast episodes">
+<div id="longFrame">
+<button class="side-arrow" id="previousEpisode" aria-label="Previous episode">←</button>
+<div id="episodeList"></div>
+<div class="fullPlayer"><div id="longPlayer"></div></div>
+<button class="side-arrow" id="nextEpisode" aria-label="Next episode">→</button>
+</div>
+<div class="controls">
+<button id="longToggle" class="glass" aria-label="Pause episode" disabled>Ⅱ</button>
+<button id="longSound" class="sound glass" disabled>Unmute</button>
+<span id="longCount"></span>
+<a id="watchExternal" target="_blank" rel="noopener">YouTube ↗</a>
+</div>
+</div>
+</section>
+<section id="reviews" class="block">
+<div class="tag"><b></b> Sample testimonials</div>
+<h2>In their <em>words</em></h2>
+<div class="quotes">
+<figure><blockquote>We settled into the lounge and forgot the cameras were there.</blockquote><figcaption>Podcast <span> / </span> The Lounge</figcaption></figure>
+<figure><blockquote>The desk had room for my notes and my guest’s laptop.</blockquote><figcaption>Interview <span> / </span> The Desk</figcaption></figure>
+<figure><blockquote>Having a close-up of each of us made the edit so much easier.</blockquote><figcaption>Video session <span> / </span> 3 cameras</figcaption></figure>
+</div>
+</section>
+<section id="faq" class="block"><h2>Before you <em>book</em></h2>
+<details><summary>Which setup should I choose?</summary>The Lounge has two wingback chairs for relaxed interviews. The Desk gives you space for notes, laptops and face-to-face meetings.</details>
+<details><summary>Can I book without recording?</summary>Yes. Choose Meeting and leave the cameras and microphones off. The selected package price still applies.</details>
+<details><summary>How do I reserve a time?</summary>Choose your setup, session type and preferred start time in India Standard Time. The studio will check availability and confirm by email. No payment is taken here.</details>
+</section></main>
+<footer>
+<section id="contact">
+<div><div class="tag"><b></b> Contact the studio</div>
+<h2>Let’s <em>talk.</em></h2>
+<div class="where"></div>
+<div id="channels"></div>
+</div>
+<form id="inquiry">
+<label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label class="full">Message<textarea name="message" placeholder="What would you like to record?" maxlength="1500" rows="3" required></textarea></label>
+<button class="orange full">Send enquiry <i data-i="up"></i></button>
+<div role="status" class="full"></div>
+</form>
+</section>
+<div class="soundmark" aria-hidden="true"><div id="wave"></div><div>Roomtone</div></div>
+<div class="footlinks"><span>© Roomtone Studio</span><a href="#pricing">Book a session</a><a href="#clips">Podcast clips</a><a href="#faq">FAQ</a><a href="#studio">Back to top ↑</a></div>
+</footer>
+<dialog id="viewer"><div id="display"></div><button class="x glass" aria-label="Close viewer">×</button><div id="tools"><button class="glass" id="prev" aria-label="Previous">←</button><span id="caption"></span><button class="glass" id="next" aria-label="Next">→</button></div></dialog>
+<dialog id="welcome" aria-labelledby="welcome-title">
+<div class="banner">
+<div id="intro">
+<div class="duo">
+<figure><img src="photos/desk.jpg" alt=""><figcaption>The Desk</figcaption></figure>
+<figure><img src="photos/lounge.jpg" alt=""><figcaption>The Lounge</figcaption></figure>
+</div>
+<div class="tag"><b></b> Roomtone Studio</div><div class="where"></div>
+<h2 id="welcome-title">Book the <em>studio</em></h2>
+<div class="starting">From <strong id="minimum"></strong> per session</div>
+<p>Includes 2 cameras, 2 microphones and lighting.</p>
+<button class="orange" id="startBooking">Book the studio <i data-i="up"></i></button>
+</div>
+<button id="explore">Explore the studio first</button>
+<button class="x" aria-label="Close banner">×</button>
+</div>
+</dialog>
+<dialog id="booking" aria-label="Book a session"><button class="x" aria-label="Close booking">×</button>
+<form><h3>Book a session</h3>
+<label>Setup<select name="room"></select></label><label>Purpose<select name="use"></select></label>
+<label class="full">Package<select name="plan"></select></label>
+<label>Date<input name="date" type="date" required></label><label>Start time (IST)<input name="time" type="time" required></label>
+
+<label>Name<input name="name" autocomplete="name" maxlength="100" required pattern=".*\S.*"></label><label>Email<input type="email" autocomplete="email" name="email" maxlength="254" required></label>
+<div class="full total">Estimated total <strong id="total"></strong></div>
+<small class="full">Subject to availability. No payment due now.</small>
+<div class="full" id="error" role="alert"></div><button class="full orange">Request booking <i data-i="up"></i></button></form>
+<div id="done" hidden><h3>Request received</h3><p></p>We’ll confirm availability by email.</div></dialog>
+</body></html>
