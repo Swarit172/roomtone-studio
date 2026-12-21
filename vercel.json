@@ -1,0 +1,10 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "regions": ["bom1"],
+  "rewrites": [
+    {"source":"/requests","destination":"/api/requests"},
+    {"source":"/inquiries","destination":"/api/inquiries"}
+  ]
+}

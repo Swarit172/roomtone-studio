@@ -2,7 +2,7 @@ import {createServer} from 'node:http'
 import {createReadStream} from 'node:fs'
 import {readFile,stat} from 'node:fs/promises'
 import {DatabaseSync} from 'node:sqlite'
-import {rooms,plans,uses,today} from './rates.js'
+import {validate} from './validation.js'
 import {randomUUID} from 'node:crypto'
 const db=new DatabaseSync(process.env.DB_PATH||'requests.sqlite')
 db.exec('CREATE TABLE IF NOT EXISTS requests(id TEXT PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, details TEXT)')
@@ -15,21 +15,10 @@ createServer(async(req,res)=>{
  let data=''
  req.setEncoding('utf8')
  for await(const part of req){data+=part;if(data.length>4096)return end(413)}
- const {room,plan,use,date,time,name,email,message}=JSON.parse(data)
- if(typeof name!=='string'||!name.trim()||name.length>100||typeof email!=='string'||!/^\S+@\S+\.\S+$/.test(email)||email.length>254)return end(400)
- if(req.url==='/inquiries'){
- if(typeof message!=='string'||!message.trim()||message.length>1500)return end(400)
- const ref=randomUUID()
- db.prepare(insertSQL).run(ref,JSON.stringify({type:'enquiry',name,email,message}))
- return end(201,ref)
- }
- const rate=plans.find(p=>p[0]===plan)?.[1]
- const start=Date.parse(date+'T'+time+':00+05:30')
- if(!rate||!rooms.includes(room)||!uses.includes(use)||
- !/^\d{4}-\d\d-\d\d$/.test(date)||date<today()||!Number.isFinite(start)||start<=Date.now()||new Date(date).toISOString().slice(0,10)!==date||
- !/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return end(400)
+ const details=validate(req.url.slice(1),JSON.parse(data))
+ if(!details)return end(400)
  const id=randomUUID()
- db.prepare(insertSQL).run(id,JSON.stringify({room,plan,use,date,time,name,email,total:rate}))
+ db.prepare(insertSQL).run(id,JSON.stringify(details))
  return end(201,id)
  }
  const path=req.url==='/'?'index.html':req.url.slice(1)

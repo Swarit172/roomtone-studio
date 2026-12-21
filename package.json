@@ -1,1 +1,1 @@
-{"name":"roomtone","private":true,"type":"module","scripts":{"start":"node server.js"}}
+{"name":"roomtone","private":true,"type":"module","scripts":{"start":"node server.js","build":"node build.js"},"dependencies":{"@vercel/blob":"^3.0.1"}}

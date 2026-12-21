@@ -1,0 +1,8 @@
+.env*
+*.sqlite*
+node_modules
+dist
+server.js
+requests.js
+README.md
+.DS_Store
